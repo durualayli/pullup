@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+
+# Node / backend
+pullup-backend/node_modules/
+pullup-backend/dist/
+pullup-backend/.env
