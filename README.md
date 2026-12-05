@@ -153,7 +153,7 @@ This is a classic **pub/sub over rooms** design: the REST API is the source of t
 
 ### The Pull Up camera
 
-`CameraManager` runs **two live `AVCaptureSession`s simultaneously** (front + back camera) so switching cameras in the capture UI is instant rather than re-configuring a session on the fly. `PullUpCameraView`/`CameraPreviewView` drive the capture flow; captured images are held in `ImageStorage` (backed by `UserDefaults`, keyed by post id) while the user reviews/retakes, then both images are uploaded via `NetworkManager.uploadImage(_:folder:)` (multipart POST to `/upload`) before creating the `PullUpPhoto` record. `CardRenderer` can render a shareable image (via `ImageRenderer` + `ShareCardView`) for sharing a pull-up outside the app.
+`CameraManager` sets up **two `AVCaptureSession`s ahead of time** (front + back camera) and runs one at a time, so switching cameras in the capture UI is instant rather than re-configuring a session on the fly. `PullUpCameraView`/`CameraPreviewView` drive the capture flow; captured images are held in `ImageStorage` (backed by `UserDefaults`, keyed by post id) while the user reviews/retakes, then both images are uploaded via `NetworkManager.uploadImage(_:folder:)` (multipart POST to `/upload`) before creating the `PullUpPhoto` record. `CardRenderer` can render a shareable image (via `ImageRenderer` + `ShareCardView`) for sharing a pull-up outside the app.
 
 ### Auth & session
 
